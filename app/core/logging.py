@@ -16,3 +16,7 @@ def configure_logging() -> None:
 
     # Reduce noise from uvicorn's per-request access log
     logging.getLogger("uvicorn.access").setLevel(logging.WARNING)
+
+    # httpcore/httpx log every TCP-level step which is too noisy for app debugging
+    logging.getLogger("httpcore").setLevel(logging.WARNING)
+    logging.getLogger("httpx").setLevel(logging.WARNING)

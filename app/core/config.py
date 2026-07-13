@@ -1,6 +1,5 @@
 from functools import lru_cache
 
-from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -24,23 +23,11 @@ class Settings(BaseSettings):
     # API
     api_prefix: str = "/api/v1"
 
-    # CORS — comma-separated in .env: CORS_ORIGINS=http://localhost:3000,https://example.com
+    # CORS — use JSON array in .env: CORS_ORIGINS=["http://localhost:3000","https://example.com"]
     cors_origins: list[str] = ["*"]
 
-    @field_validator("cors_origins", mode="before")
-    @classmethod
-    def parse_cors_origins(cls, value: str | list) -> list[str]:
-        if isinstance(value, str):
-            return [origin.strip() for origin in value.split(",")]
-        return value
-
     # Database
-    database_url: str = "sqlite+aiosqlite:///./dev.db"
-
-    # JWT
-    secret_key: str = "change-me-in-production"
-    algorithm: str = "HS256"
-    access_token_expire_minutes: int = 30
+    database_url: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/tuneup"
 
 
 @lru_cache
